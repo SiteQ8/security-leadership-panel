@@ -4,6 +4,10 @@ A professional, globally-applicable cybersecurity governance dashboard for CISOs
 
 **Live Demo:** [https://SiteQ8.github.io/security-leadership-panel](https://siteq8.github.io/security-leadership-panel)
 
+## Demo data
+
+The scores, metrics, incidents and vendors on the live demo are hardcoded samples that only show how the tool works. Every brand, domain and organisation in them is fictional.
+
 ---
 
 ## Features

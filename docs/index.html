@@ -399,6 +399,17 @@
             color: var(--color-text-secondary);
         }
 
+        .demo-note {
+            margin: 20px 30px 0;
+            padding: 8px 12px;
+            border-left: 3px solid var(--color-primary);
+            border-radius: 4px;
+            background: rgba(50, 184, 198, 0.08);
+            color: var(--color-text-secondary);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
         .alert {
             padding: 16px;
             border-radius: 4px;
@@ -487,6 +498,8 @@
             <button class="tab-btn" onclick="switchTab(event, 'vendors')">ð¤ Vendor Risk</button>
             <button class="tab-btn" onclick="switchTab(event, 'planning')">ð Planning</button>
         </div>
+
+        <p class="demo-note" role="note">Demo data: the results shown here are hardcoded samples that only show how the tool works. Every brand, domain and organisation in them is fictional.</p>
 
         <!-- Dashboard Tab -->
         <div id="dashboard" class="tab-content active">
