@@ -1,15 +1,5 @@
-# Security Policy
+# Security
 
-## Reporting a Vulnerability
-1. **DO NOT** open a public GitHub issue
-2. Email: **Site@hotmail.com**
-3. Subject: `[SLP Security] Brief description`
+Report a vulnerability by email to Site@hotmail.com, not in a public issue. You get a first answer within 48 hours.
 
-### Response: Acknowledgment 48h, status 7d, resolution 30d.
-
-### Scope
-**In scope:** XSS, localStorage data exposure, dependency vulnerabilities.
-**Out of scope:** NIST/CIS content accuracy, browser-specific limitations.
-
-## Data Privacy
-All data stays in browser localStorage. No external servers contacted.
+The page sends nothing to a server. What you add through its forms is kept in the local storage of your browser, without encryption, and "Remove what I added" deletes it. Reports about script injection, or about a way to read what is kept in local storage, are welcome.

@@ -1,18 +1,7 @@
 # Contributing
 
-1. Fork the repository
-2. Create feature branch: `git checkout -b feature/your-feature`
-3. Edit `docs/index.html` (single-file app — HTML + CSS + JS)
-4. Test in browser (no build required)
-5. Commit: `git commit -m "feat: description"`
-6. Push and open PR
+Report a mistake or suggest a change in an [issue](https://github.com/SiteQ8/security-leadership-panel/issues), or send a pull request.
 
-## Standards
-- Pure HTML/CSS/JS, no build tools
-- Chart.js for visualizations
-- Maintain dark mode support for new components
-- Follow existing CSS variable naming
-- Test responsive layout (desktop + mobile)
-
-## Commit Messages
-`feat:`, `fix:`, `docs:`, `refactor:`, `chore:`
+- The page is `docs/index.html`, in plain HTML, CSS and JavaScript, with no build step and no libraries.
+- The figures are in `docs/data.js`. Keep them fictional: no real organization, person or incident.
+- Look at the page at the width of a phone as well as a desktop before you send the change.

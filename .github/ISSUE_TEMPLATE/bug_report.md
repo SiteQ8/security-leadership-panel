@@ -1,14 +1,12 @@
 ---
-name: Bug Report
-about: Report a bug
-title: '[BUG] '
+name: Bug report
+about: Something on the panel does not work
+title: ''
 labels: bug
 assignees: SiteQ8
 ---
-## Description
-## Steps to Reproduce
-## Environment
-- Browser:
-- OS:
-- Theme: Light / Dark
-## Screenshots
+## What happened
+
+## How to see it
+
+## Browser and system

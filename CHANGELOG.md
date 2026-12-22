@@ -1,32 +1,16 @@
 # Changelog
 
-## [2.0.0] - 2026-03-09
+## December 2026
 
-### Added
-- Dark mode toggle with localStorage persistence
-- Chart.js: NIST CSF compliance radar chart (Govern, Protect, Detect, Respond, Recover)
-- Chart.js: Risk distribution doughnut chart (Critical, High, Medium, Low)
-- Header with live clock, v2.0 badge, GitHub link, CSV export button
-- Search/filter on incident tracking table
-- Search/filter on vendor risk table
-- CSV export for metrics (downloads as file)
-- Toast notification system (replaces browser alerts)
-- Animated card hover effects
-- Dark mode support for all components
+- The page is laid out again, and its figures are in one file, `docs/data.js`.
+- Search, the three forms and the CSV export work. What you add is kept in the browser.
+- Identify, the sixth function of NIST CSF 2.0, is on the panel. The CIS Controls carry their own numbers and names.
+- The two charts, the dark theme and the clock listed under 2.0.0 were never finished and are gone.
 
-### Changed
-- Updated color scheme (success/warning/error colors)
-- Replaced alert() calls with toast notifications
-- Improved header layout with actions row
+## 2.0.0, March 2026
 
-## [1.0.0] - 2026-01
+- New header with links, search boxes above the tables and the community files.
 
-### Added
-- Initial release: 6-tab dashboard (Dashboard, Frameworks, Metrics, Incidents, Vendors, Planning)
-- NIST CSF 2.0 compliance tracking
-- CIS Controls v8 mapping
-- Board-ready risk summary with financial exposure
-- Incident tracking table with form
-- Vendor risk management table with assessment form
-- Strategic planning roadmap
-- Responsive design
+## 1.0.0, January 2026
+
+- First release with six tabs: overview, frameworks, metrics, incidents, vendors and planning.

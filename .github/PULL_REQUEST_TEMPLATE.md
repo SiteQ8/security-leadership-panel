@@ -1,7 +1,6 @@
-## Description
-## Type: Bug fix / Feature / Docs
-## Checklist
-- [ ] Tested in light and dark mode
-- [ ] Responsive layout verified
-- [ ] Charts render correctly
-- [ ] No external dependencies added
+## What changes and why
+
+## Checks
+- [ ] Opened on a desktop and at the width of a phone
+- [ ] Search, the forms and the CSV export still work
+- [ ] No library or external script added
