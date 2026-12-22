@@ -158,6 +158,15 @@ textarea { display: block; resize: vertical; }
   .scroll progress { display: none; }
   .scroll .bar span { display: block; text-align: start; }
   th, td { padding-inline: 12px; }
+  .stack thead { display: none; }
+  .stack, .stack tbody { display: block; }
+  .stack tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; padding: 16px; border-bottom: 1px solid var(--line); }
+  .stack tr:last-child { border-bottom: 0; }
+  .stack :is(th, td) { padding: 0; border: 0; }
+  .stack :is(th, td:not([data-h])) { grid-column: 1 / -1; }
+  .stack td:empty { display: none; }
+  .stack td::before { content: attr(data-h); display: block; color: var(--soft); font-size: .875rem; }
+  .sample p { padding-top: 8px; }
   .rail { height: 160px; }
   .fader .n { font-size: min(.75rem, 3.2vw); }
   .fader .v { font-size: .875rem; }
@@ -173,7 +182,7 @@ textarea { display: block; resize: vertical; }
 <body>
 <header class="top">
   <div class="wrap">
-    <span class="brand"><img src="about/mark.svg" width="40" height="40" alt=""><span>Security Leadership Panel</span></span>
+    <span class="brand"><img src="about/mark.svg" width="40" height="40" alt=""><span>Security Leadership Control Panel</span></span>
     <div class="links">
       <a class="sq-l" href="about/"><span data-l="ar" lang="ar">عن الأداة</span><span data-l="en" lang="en">About</span></a> <button type="button" class="sq-l" data-tour><span data-l="ar" lang="ar">جولة</span><span data-l="en" lang="en">Tour</span></button>
       <a href="https://github.com/SiteQ8/security-leadership-panel">GitHub</a>
@@ -203,7 +212,7 @@ textarea { display: block; resize: vertical; }
     <div class="first">
       <div>
         <h1 id="title">Where security stands</h1>
-        <p class="under">The six functions of NIST CSF 2.0 against their targets, what needs a decision and what is under way.</p>
+        <p class="under">One page for whoever leads security: the six functions of NIST CSF 2.0 against their targets, what needs a decision and what is under way.</p>
         <p class="risk"><b id="risk"></b><span>of 10, overall risk</span></p>
         <p class="under" id="summary"></p>
       </div>
@@ -216,28 +225,28 @@ textarea { display: block; resize: vertical; }
       <div><h2>Needs a decision</h2><ol class="rows" id="decisions"></ol></div>
       <div><h2>Under way</h2><ul class="rows" id="underway"></ul></div>
     </div>
-    <div class="part"><h2>Behind target</h2><div class="scroll"><table><thead><tr><th scope="col">Metric</th><th scope="col">Now</th><th scope="col">Target</th></tr></thead><tbody id="behind"></tbody></table></div></div>
+    <div class="part"><h2>Behind target</h2><div class="scroll"><table class="stack"><thead><tr><th scope="col">Metric</th><th scope="col">Now</th><th scope="col">Target</th></tr></thead><tbody id="behind"></tbody></table></div></div>
   </section>
 
   <section id="view-frameworks" hidden>
     <h1>Frameworks</h1>
     <p class="under">How far each function of NIST CSF 2.0 and each of the 18 CIS Controls has been put in place. The tier is the framework’s own scale: partial, risk informed, repeatable, adaptive. A control is listed with the function it serves most.</p>
-    <div class="part"><h2>NIST CSF 2.0</h2><div class="scroll"><table><thead><tr><th scope="col">Function</th><th scope="col">In place</th><th scope="col">Target</th><th scope="col">Tier today</th><th scope="col">Tier wanted</th><th scope="col">By</th></tr></thead><tbody id="csf"></tbody></table></div></div>
+    <div class="part"><h2>NIST CSF 2.0</h2><div class="scroll"><table class="stack"><thead><tr><th scope="col">Function</th><th scope="col">In place</th><th scope="col">Target</th><th scope="col">Tier today</th><th scope="col">Tier wanted</th><th scope="col">By</th></tr></thead><tbody id="csf"></tbody></table></div></div>
     <div class="part"><h2>CIS Controls 8.1</h2><div class="scroll"><table><thead><tr><th scope="col">Control</th><th scope="col">CSF function</th><th scope="col">In place</th></tr></thead><tbody id="cis"></tbody></table></div></div>
   </section>
 
   <section id="view-metrics" hidden>
     <h1>Metrics</h1>
     <p class="under">Each figure beside its target. The board sees the first table, and the operations team works from the second.</p>
-    <div class="part"><h2>For the board</h2><div class="scroll"><table><thead><tr><th scope="col">Metric</th><th scope="col">Now</th><th scope="col">Target</th><th scope="col">State</th></tr></thead><tbody id="m-board"></tbody></table></div></div>
-    <div class="part"><h2>For operations</h2><div class="scroll"><table><thead><tr><th scope="col">Metric</th><th scope="col">Now</th><th scope="col">Target</th><th scope="col">State</th></tr></thead><tbody id="m-ops"></tbody></table></div></div>
+    <div class="part"><h2>For the board</h2><div class="scroll"><table class="stack"><thead><tr><th scope="col">Metric</th><th scope="col">Now</th><th scope="col">Target</th><th scope="col">State</th></tr></thead><tbody id="m-board"></tbody></table></div></div>
+    <div class="part"><h2>For operations</h2><div class="scroll"><table class="stack"><thead><tr><th scope="col">Metric</th><th scope="col">Now</th><th scope="col">Target</th><th scope="col">State</th></tr></thead><tbody id="m-ops"></tbody></table></div></div>
   </section>
 
   <section id="view-incidents" hidden>
     <h1>Incidents</h1>
     <p class="under" id="inc-say"></p>
-    <div class="field find"><label for="inc-find">Search</label><input type="search" id="inc-find" placeholder="number, type, owner or state"></div>
-    <div class="scroll"><table><thead><tr><th scope="col">Incident</th><th scope="col">Type</th><th scope="col">Severity</th><th scope="col">Found</th><th scope="col">State</th><th scope="col">Owner</th></tr></thead><tbody id="inc-rows"></tbody></table></div>
+    <div class="field find"><label for="inc-find">Search</label><input type="search" id="inc-find" placeholder="Number, type, owner or state"></div>
+    <div class="scroll"><table class="stack"><thead><tr><th scope="col">Incident</th><th scope="col">Type</th><th scope="col">Severity</th><th scope="col">Found</th><th scope="col">State</th><th scope="col">Owner</th></tr></thead><tbody id="inc-rows"></tbody></table></div>
     <div class="part"><h2>Log an incident</h2>
       <form class="form" id="inc-form">
         <div class="field"><label for="inc-type">Type</label><select id="inc-type"><option>Phishing</option><option>Unauthorized access</option><option>Data leak</option><option>Malware</option><option>System outage</option><option>Breach of policy</option><option>Other</option></select></div>
@@ -252,8 +261,8 @@ textarea { display: block; resize: vertical; }
   <section id="view-vendors" hidden>
     <h1>Vendors</h1>
     <p class="under" id="ven-say"></p>
-    <div class="field find"><label for="ven-find">Search</label><input type="search" id="ven-find" placeholder="name, kind or state"></div>
-    <div class="scroll"><table><thead><tr><th scope="col">Vendor</th><th scope="col">Kind of service</th><th scope="col">Risk, 0 to 10</th><th scope="col">State</th><th scope="col">Last review</th></tr></thead><tbody id="ven-rows"></tbody></table></div>
+    <div class="field find"><label for="ven-find">Search</label><input type="search" id="ven-find" placeholder="Name, kind or state"></div>
+    <div class="scroll"><table class="stack"><thead><tr><th scope="col">Vendor</th><th scope="col">Kind of service</th><th scope="col">Risk, 0 to 10</th><th scope="col">State</th><th scope="col">Last review</th></tr></thead><tbody id="ven-rows"></tbody></table></div>
     <div class="part"><h2>Add an assessment</h2>
       <form class="form" id="ven-form">
         <div class="field"><label for="ven-name">Vendor</label><input type="text" id="ven-name" required></div>
@@ -319,7 +328,7 @@ document.querySelector('.tabs').addEventListener('click', (e) => {
 const good = (m) => (m.better === 'less' ? m.now <= m.target : m.now >= m.target);
 const figure = (n, unit) => esc(unit === '%' ? n + '%' : unit === 'million USD' ? `USD ${n} million` : n + (unit ? ' ' + unit : ''));
 const goal = (m) => (m.better === 'less' ? 'at most ' : 'at least ') + figure(m.target, m.unit);
-const metric = (m, state) => `<tr><th scope="row">${esc(m.name)}</th><td>${figure(m.now, m.unit)}</td><td>${goal(m)}</td>${state ? `<td>${good(m) ? 'On target' : '<span class="late">Behind</span>'}</td>` : ''}</tr>`;
+const metric = (m, state) => `<tr><th scope="row">${esc(m.name)}</th><td data-h="Now">${figure(m.now, m.unit)}</td><td data-h="Target">${goal(m)}</td>${state ? `<td data-h="State">${good(m) ? 'On target' : '<span class="late">Behind</span>'}</td>` : ''}</tr>`;
 const bar = (n, name) => `<div class="bar"><progress max="100" value="${n}" aria-label="${esc(name)}"></progress><span>${n}%</span></div>`;
 
 function draw() {
@@ -334,7 +343,7 @@ function draw() {
   $('underway').innerHTML = all('initiatives').filter((i) => i.done > 0).slice(0, 4).map((i) => `<li><h3>${esc(i.name)}</h3><p>${esc(i.maps)}, due ${esc(i.due)}${i.note ? '. ' + esc(i.note) : ''}</p>${bar(i.done, i.name)}</li>`).join('');
   $('behind').innerHTML = m.filter((x) => !good(x)).map((x) => metric(x)).join('') || '<tr><td colspan="3">Nothing is behind target.</td></tr>';
 
-  $('csf').innerHTML = f.map((x) => `<tr><th scope="row">${x.name} (${x.id})<small>${esc(x.about)}</small></th><td>${bar(x.now, x.name)}</td><td>${x.target}%</td><td>${TIERS[x.tier]}</td><td>${x.goal > x.tier ? TIERS[x.goal] : 'Keep it'}</td><td class="nb">${esc(x.due)}</td></tr>`).join('');
+  $('csf').innerHTML = f.map((x) => `<tr><th scope="row">${x.name} (${x.id})<small>${esc(x.about)}</small></th><td data-h="In place">${bar(x.now, x.name)}</td><td data-h="Target">${x.target}%</td><td data-h="Tier today">${TIERS[x.tier]}</td><td data-h="Tier wanted">${x.goal > x.tier ? TIERS[x.goal] : 'Keep it'}</td><td data-h="By" class="nb">${esc(x.due)}</td></tr>`).join('');
   $('cis').innerHTML = data.controls.map((c) => `<tr><th scope="row">${c.id}. ${esc(c.name)}</th><td>${c.function}</td><td>${bar(c.done, c.name)}</td></tr>`).join('');
   $('m-board').innerHTML = m.filter((x) => x.group === 'Board').map((x) => metric(x, true)).join('');
   $('m-ops').innerHTML = m.filter((x) => x.group === 'Operations').map((x) => metric(x, true)).join('');
@@ -353,9 +362,9 @@ function draw() {
 function rows() {
   const match = (x, id) => { const q = $(id).value.trim().toLowerCase(); return !q || Object.values(x).join(' ').toLowerCase().includes(q); };
   const inc = all('incidents').filter((x) => match(x, 'inc-find'));
-  $('inc-rows').innerHTML = inc.map((i) => `<tr><th scope="row" class="nb">${esc(i.id)}</th><td>${esc(i.type)}${i.note ? `<small>${esc(i.note)}</small>` : ''}</td><td>${i.severity === 'Critical' ? '<span class="late">Critical</span>' : esc(i.severity)}</td><td class="nb">${day(i.found)}</td><td>${esc(i.state)}</td><td>${esc(i.owner)}</td></tr>`).join('') || '<tr><td colspan="6">No incident matches.</td></tr>';
+  $('inc-rows').innerHTML = inc.map((i) => `<tr><th scope="row" class="nb">${esc(i.id)}</th><td data-h="Type">${esc(i.type)}${i.note ? `<small>${esc(i.note)}</small>` : ''}</td><td data-h="Severity">${i.severity === 'Critical' ? '<span class="late">Critical</span>' : esc(i.severity)}</td><td data-h="Found" class="nb">${day(i.found)}</td><td data-h="State">${esc(i.state)}</td><td data-h="Owner">${esc(i.owner)}</td></tr>`).join('') || '<tr><td colspan="6">No incident matches.</td></tr>';
   const ven = all('vendors').filter((x) => match(x, 'ven-find')).sort((a, b) => b.risk - a.risk);
-  $('ven-rows').innerHTML = ven.map((v) => `<tr><th scope="row">${esc(v.name)}</th><td>${esc(v.kind)}${v.note ? `<small>${esc(v.note)}</small>` : ''}</td><td>${v.risk >= 6.5 ? `<span class="late">${v.risk}</span>` : v.risk}</td><td>${esc(v.state)}</td><td class="nb">${day(v.last)}</td></tr>`).join('') || '<tr><td colspan="5">No vendor matches.</td></tr>';
+  $('ven-rows').innerHTML = ven.map((v) => `<tr><th scope="row">${esc(v.name)}</th><td data-h="Kind of service">${esc(v.kind)}${v.note ? `<small>${esc(v.note)}</small>` : ''}</td><td data-h="Risk, 0 to 10">${v.risk >= 6.5 ? `<span class="late">${v.risk}</span>` : v.risk}</td><td data-h="State">${esc(v.state)}</td><td data-h="Last review" class="nb">${day(v.last)}</td></tr>`).join('') || '<tr><td colspan="5">No vendor matches.</td></tr>';
 }
 $('inc-find').addEventListener('input', rows);
 $('ven-find').addEventListener('input', rows);
